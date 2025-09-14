@@ -1,0 +1,29 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.2.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{827E0CD3-B72D-47B6-A68D-7590B98EB39B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RideShare.Api", "src\RideShare.Api\RideShare.Api.csproj", "{45790D66-5C44-6A1A-099E-65E7D4C4B22C}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{45790D66-5C44-6A1A-099E-65E7D4C4B22C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{45790D66-5C44-6A1A-099E-65E7D4C4B22C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{45790D66-5C44-6A1A-099E-65E7D4C4B22C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{45790D66-5C44-6A1A-099E-65E7D4C4B22C}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{45790D66-5C44-6A1A-099E-65E7D4C4B22C} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {1AB5A4E9-569E-4879-9680-0F1805D82742}
+	EndGlobalSection
+EndGlobal

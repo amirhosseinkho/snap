@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>مسافر</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <script defer src="/js/app.js"></script>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="brand"><div class="logo"></div><h1>پنل مسافر</h1></div>
+      <div class="nav">
+        <a class="pill" href="/">خانه</a>
+        <a class="pill" href="/swagger">Swagger</a>
+        <span class="pill" id="me"></span>
+        <button class="pill" onclick="logout()">خروج</button>
+      </div>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <h2>درخواست سفر</h2>
+        <div class="row">
+          <div><label>Pickup Lat</label><input id="pLat" value="35.715" /></div>
+          <div><label>Pickup Lng</label><input id="pLng" value="51.404" /></div>
+        </div>
+        <div class="row">
+          <div><label>Dropoff Lat</label><input id="dLat" value="35.72" /></div>
+          <div><label>Dropoff Lng</label><input id="dLng" value="51.45" /></div>
+        </div>
+        <div class="row">
+          <div><label>کد تخفیف</label><input id="promo" placeholder="اختیاری" /></div>
+          <div><label>—</label><button onclick="requestTrip()">درخواست</button></div>
+        </div>
+        <p id="tripStatus" class="muted"></p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>سفرهای من</h2>
+      <p class="subtitle">آخرین سفرها به ترتیب زمانی</p>
+      <div id="trips" class="list"></div>
+    </div>
+  </div>
+
+  <script>
+    async function requireAuth(){
+      const t=getToken(); if(!t){ location.href='/rider-login.html'; return false; }
+      try{ const me=await api('/api/auth/me'); if(me.role!=='Rider'){ clearToken(); location.href='/rider-login.html'; return false; } $('#me').textContent=me.email+' ('+me.role+')'; return true; }catch(e){ clearToken(); location.href='/rider-login.html'; return false; }
+    }
+    async function loadMe(){
+      try{ const me=await api('/api/auth/me'); $('#me').textContent=me.email+' ('+me.role+')'; }catch{}
+    }
+    async function requestTrip(){
+      try{
+        const body={
+          pickupLat:parseFloat($('#pLat').value), pickupLng:parseFloat($('#pLng').value),
+          dropoffLat:parseFloat($('#dLat').value), dropoffLng:parseFloat($('#dLng').value),
+          pickupAddress:'Pickup', dropoffAddress:'Dropoff', promoCode:$('#promo').value||null
+        };
+        const t=await api('/api/rider/request-trip',{method:'POST',body:JSON.stringify(body)});
+        setStatus($('#tripStatus'),'ثبت شد. وضعیت: '+t.status,'success'); loadTrips();
+      }catch(e){ setStatus($('#tripStatus'),'خطا در درخواست','err'); }
+    }
+    async function loadTrips(){
+      try{
+        const list=await api('/api/rider/trips'); const el=$('#trips'); el.innerHTML='';
+        list.forEach(t=>{
+          const div=document.createElement('div'); div.className='item';
+          div.innerHTML='<div>کد: '+t.tripId+'</div><div>وضعیت: '+t.status+'</div><div>قیمت: '+t.estimatedPrice+'</div>'+
+            (t.status!=='Completed'&&t.status!=='Canceled'?'<button class="danger" onclick="cancelTrip(\''+t.tripId+'\')">لغو</button>':'');
+          el.appendChild(div);
+        });
+      }catch{}
+    }
+    async function cancelTrip(id){
+      try{ await api('/api/rider/cancel-trip/'+id,{method:'POST'}); loadTrips(); }catch{}
+    }
+    function logout(){ clearToken(); location.reload(); }
+    requireAuth().then(ok=>{ if(ok){ loadTrips(); } });
+  </script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ادمین</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <script defer src="/js/app.js"></script>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="brand"><div class="logo"></div><h1>پنل ادمین</h1></div>
+      <div class="nav">
+        <a class="pill" href="/">خانه</a>
+        <a class="pill" href="/swagger">Swagger</a>
+        <span class="pill" id="me"></span>
+        <button class="pill" onclick="logout()">خروج</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>ورود ادمین</h2>
+      <div class="row">
+        <div><label>ایمیل</label><input id="email" value="admin@example.com" /></div>
+        <div><label>رمز</label><input id="password" type="password" value="Admin@123" /></div>
+        <div><label>—</label><button onclick="login()">ورود</button></div>
+      </div>
+      <p id="authStatus" class="muted"></p>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <h2>جداول</h2>
+        <select id="tables" onchange="onTableChange()"></select>
+        <div class="row"><button onclick="refresh()">بروزرسانی</button></div>
+        <div id="schemaBox" class="muted"></div>
+      </div>
+      <div class="card">
+        <h2>فرم</h2>
+        <form id="form" onsubmit="return false;"></form>
+        <div class="row">
+          <button onclick="createItem()">ایجاد</button>
+          <button class="secondary" onclick="updateItem()">ویرایش</button>
+          <button class="danger" onclick="deleteItem()">حذف</button>
+        </div>
+        <p class="muted">برای ویرایش/حذف، مقدار کلید (مثلاً UserId) را تنظیم کنید.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>داده‌ها</h2>
+      <div id="list" class="list"></div>
+    </div>
+  </div>
+
+  <script>
+    async function requireAdmin(){ const t=getToken(); if(!t){ location.href='/admin-login.html'; return false; } try{ const me=await api('/api/auth/me'); if(me.role!=='Admin'){ clearToken(); location.href='/admin-login.html'; return false;} $('#me').textContent=me.email+' ('+me.role+')'; return true; }catch(e){ clearToken(); location.href='/admin-login.html'; return false; } }
+    async function loadTables(){ const t=await api('/api/admin/tables'); const sel=$('#tables'); sel.innerHTML=''; t.forEach(x=>{ const o=document.createElement('option'); o.value=o.textContent=x; sel.appendChild(o); }); }
+    async function onTableChange(){ await loadSchema(); await loadTable(); }
+    async function loadSchema(){ const name=$('#tables').value; const s=await api('/api/admin/schema/'+name); const sb=$('#schemaBox'); sb.innerHTML=''; const form=$('#form'); form.innerHTML=''; s.properties.forEach(p=>{ const d=document.createElement('div'); d.className='row'; const id='f_'+p.name; d.innerHTML=`<div><label>${p.name} (${p.type})${p.isKey?' [Key]':''}</label><input id="${id}" /></div>`; form.appendChild(d); }); }
+    async function loadTable(){ const name=$('#tables').value; const res=await api('/api/admin/'+name+'?page=1&pageSize=50'); const el=$('#list'); el.innerHTML=''; res.items.forEach(it=>{ const d=document.createElement('div'); d.className='item'; d.innerHTML='<pre style="white-space:pre-wrap">'+JSON.stringify(it,null,2)+'</pre><div class="row"><button class="secondary" onclick="fillForm(\''+name+'\','+encodeURIComponent(JSON.stringify(it))+')">انتخاب برای ویرایش</button></div>'; el.appendChild(d); }); }
+    function fillForm(name, encoded){ const it=JSON.parse(decodeURIComponent(encoded)); Object.entries(it).forEach(([k,v])=>{ const el=$('#f_'+k); if(el){ el.value=v; } }); showToast('فرم با داده انتخابی پر شد','success'); }
+    function collectForm(){ const inputs=$all('#form input'); const obj={}; inputs.forEach(i=>{ if(i.value!=='' ) obj[i.id.substring(2)]=parseValue(i.value); }); return obj; }
+    function parseValue(v){ if(v==='true'||v==='false') return v==='true'; if(/^[0-9]+$/.test(v)) return parseInt(v,10); if(/^[0-9]+\.[0-9]+$/.test(v)) return parseFloat(v); return v; }
+    function keyFromForm(){ const inputs=$all('#form input'); const key=inputs.find(i=>/Id$/i.test(i.id.substring(2))); return key?key.value:null; }
+    function refresh(){ loadTable(); }
+    async function createItem(){ try{ const name=$('#tables').value; const obj=collectForm(); const r=await api('/api/admin/'+name,{method:'POST',body:JSON.stringify(obj)}); showToast('ایجاد شد','success'); loadTable(); }catch(e){ showToast('خطا در ایجاد','err'); } }
+    async function updateItem(){ try{ const name=$('#tables').value; const obj=collectForm(); const id=keyFromForm(); if(!id){ showToast('کلید Guid را تنظیم کنید','warn'); return; } const r=await api('/api/admin/'+name+'/'+id,{method:'PUT',body:JSON.stringify(obj)}); showToast('ویرایش شد','success'); loadTable(); }catch(e){ showToast('خطا در ویرایش','err'); } }
+    async function deleteItem(){ try{ const name=$('#tables').value; const id=keyFromForm(); if(!id){ showToast('کلید Guid را تنظیم کنید','warn'); return; } const r=await api('/api/admin/'+name+'/'+id,{method:'DELETE'}); showToast('حذف شد','success'); loadTable(); }catch(e){ showToast('خطا در حذف','err'); } }
+    function logout(){ clearToken(); location.href='/admin-login.html'; }
+    requireAdmin().then(async ok=>{ if(ok){ await loadTables(); await onTableChange(); }});
+  </script>
+</body>
+</html>

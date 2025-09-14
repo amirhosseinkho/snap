@@ -1,0 +1,61 @@
+{
+  "Files": [
+    {
+      "Id": "C:\\Users\\OMEN\\Desktop\\arshia\\src\\RideShare.Api\\wwwroot\\admin-login.html",
+      "PackagePath": "staticwebassets\\admin-login.html"
+    },
+    {
+      "Id": "C:\\Users\\OMEN\\Desktop\\arshia\\src\\RideShare.Api\\wwwroot\\admin.html",
+      "PackagePath": "staticwebassets\\admin.html"
+    },
+    {
+      "Id": "C:\\Users\\OMEN\\Desktop\\arshia\\src\\RideShare.Api\\wwwroot\\css\\styles.css",
+      "PackagePath": "staticwebassets\\css\\styles.css"
+    },
+    {
+      "Id": "C:\\Users\\OMEN\\Desktop\\arshia\\src\\RideShare.Api\\wwwroot\\driver-login.html",
+      "PackagePath": "staticwebassets\\driver-login.html"
+    },
+    {
+      "Id": "C:\\Users\\OMEN\\Desktop\\arshia\\src\\RideShare.Api\\wwwroot\\driver.html",
+      "PackagePath": "staticwebassets\\driver.html"
+    },
+    {
+      "Id": "C:\\Users\\OMEN\\Desktop\\arshia\\src\\RideShare.Api\\wwwroot\\index.html",
+      "PackagePath": "staticwebassets\\index.html"
+    },
+    {
+      "Id": "C:\\Users\\OMEN\\Desktop\\arshia\\src\\RideShare.Api\\wwwroot\\js\\app.js",
+      "PackagePath": "staticwebassets\\js\\app.js"
+    },
+    {
+      "Id": "C:\\Users\\OMEN\\Desktop\\arshia\\src\\RideShare.Api\\wwwroot\\rider-login.html",
+      "PackagePath": "staticwebassets\\rider-login.html"
+    },
+    {
+      "Id": "C:\\Users\\OMEN\\Desktop\\arshia\\src\\RideShare.Api\\wwwroot\\rider.html",
+      "PackagePath": "staticwebassets\\rider.html"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.RideShare.Api.Microsoft.AspNetCore.StaticWebAssetEndpoints.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssetEndpoints.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.RideShare.Api.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.build.RideShare.Api.props",
+      "PackagePath": "build\\RideShare.Api.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildMultiTargeting.RideShare.Api.props",
+      "PackagePath": "buildMultiTargeting\\RideShare.Api.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildTransitive.RideShare.Api.props",
+      "PackagePath": "buildTransitive\\RideShare.Api.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

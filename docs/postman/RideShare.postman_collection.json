@@ -1,0 +1,63 @@
+{
+  "info": {
+    "name": "RideShare API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth - Register Rider",
+      "request": {
+        "method": "POST",
+        "header": [ {"key": "Content-Type", "value": "application/json"} ],
+        "url": { "raw": "{{baseUrl}}/api/auth/register", "host": ["{{baseUrl}}"], "path": ["api","auth","register"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"rider@example.com\",\n  \"phone\": \"+98912...\",\n  \"password\": \"Secret123!\",\n  \"role\": 2\n}"
+        }
+      }
+    },
+    {
+      "name": "Auth - Login",
+      "request": {
+        "method": "POST",
+        "header": [ {"key": "Content-Type", "value": "application/json"} ],
+        "url": { "raw": "{{baseUrl}}/api/auth/login", "host": ["{{baseUrl}}"], "path": ["api","auth","login"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"rider@example.com\",\n  \"password\": \"Secret123!\"\n}"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Rider - Request Trip",
+      "request": {
+        "method": "POST",
+        "header": [
+          {"key": "Content-Type", "value": "application/json"},
+          {"key": "Authorization", "value": "Bearer {{token}}"}
+        ],
+        "url": { "raw": "{{baseUrl}}/api/rider/request-trip", "host": ["{{baseUrl}}"], "path": ["api","rider","request-trip"] },
+        "body": {"mode": "raw", "raw": "{\n  \"pickupLat\": 35.715,\n  \"pickupLng\": 51.404,\n  \"dropoffLat\": 35.720,\n  \"dropoffLng\": 51.450\n}"}
+      }
+    },
+    {
+      "name": "Driver - Online",
+      "request": {
+        "method": "POST",
+        "header": [
+          {"key": "Content-Type", "value": "application/json"},
+          {"key": "Authorization", "value": "Bearer {{driverToken}}"}
+        ],
+        "url": { "raw": "{{baseUrl}}/api/driver/online", "host": ["{{baseUrl}}"], "path": ["api","driver","online"] },
+        "body": {"mode": "raw", "raw": "{\n  \"online\": true\n}"}
+      }
+    }
+  ],
+  "variable": [
+    {"key": "baseUrl", "value": "http://localhost:5000"},
+    {"key": "token", "value": ""},
+    {"key": "driverToken", "value": ""}
+  ]
+}
+

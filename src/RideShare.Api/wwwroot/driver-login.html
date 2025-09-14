@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ورود/ثبت نام راننده</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <script defer src="/js/app.js"></script>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="brand"><div class="logo"></div><h1>ورود/ثبت نام راننده</h1></div>
+      <div class="nav">
+        <a class="pill" href="/">خانه</a>
+        <a class="pill" href="/swagger">Swagger</a>
+      </div>
+    </div>
+    <div class="grid grid-2">
+      <div class="card">
+        <h2>ورود</h2>
+        <div class="row">
+          <div><label>ایمیل</label><input id="email" /></div>
+          <div><label>رمز</label><input id="password" type="password" /></div>
+        </div>
+        <div class="row">
+          <button onclick="login()">ورود</button>
+        </div>
+        <p id="authStatus" class="muted"></p>
+      </div>
+      <div class="card">
+        <h2>ثبت نام</h2>
+        <div class="row">
+          <div><label>ایمیل</label><input id="demail" /></div>
+          <div><label>تلفن</label><input id="dphone" /></div>
+        </div>
+        <div class="row">
+          <div><label>رمز</label><input id="dpassword" type="password" /></div>
+          <div><label>کدملی</label><input id="nid" /></div>
+        </div>
+        <div class="row">
+          <div><label>گواهینامه</label><input id="lic" /></div>
+          <div><label>پلاک</label><input id="plate" /></div>
+        </div>
+        <div class="row">
+          <div><label>برند/مدل/رنگ</label><input id="brand" /></div>
+          <div><label>—</label><button class="secondary" onclick="registerDriver()">ثبت نام</button></div>
+        </div>
+        <p id="regStatus" class="muted"></p>
+      </div>
+    </div>
+  </div>
+  <script>
+    async function login(){ try{ const email=$('#email').value; const password=$('#password').value; const r=await api('/api/auth/login',{method:'POST',body:JSON.stringify({email,password})}); saveToken(r.token); location.href='/driver.html'; }catch(e){ setStatus($('#authStatus'),'خطا در ورود','err'); } }
+    async function registerDriver(){ try{ const email=$('#demail').value; const phone=$('#dphone').value; const password=$('#dpassword').value; const nationalId=$('#nid').value; const licenseNumber=$('#lic').value; const vehiclePlate=$('#plate').value; const brand=$('#brand').value; await api('/api/auth/register',{method:'POST',body:JSON.stringify({email,phone,password,role:3,nationalId,licenseNumber,vehiclePlate,vehicleBrand:brand,vehicleModel:brand,vehicleColor:brand})}); setStatus($('#regStatus'),'ثبت شد. حالا وارد شوید.','success'); }catch(e){ setStatus($('#regStatus'),'خطا در ثبت نام','err'); } }
+  </script>
+</body>
+</html>
+

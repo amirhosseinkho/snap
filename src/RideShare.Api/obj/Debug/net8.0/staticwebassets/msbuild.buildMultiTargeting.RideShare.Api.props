@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="..\build\RideShare.Api.props" />
+</Project>
