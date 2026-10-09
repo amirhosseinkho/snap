@@ -1,138 +1,153 @@
-سامانه درخواست خودرو (Clone سبک اسنپ) – .NET + HTML/CSS/JS
+> Persian version: [README.fa.md](README.fa.md)
 
-خلاصه
-- پروژه کامل با ماژول‌های مسافر، راننده و ادمین، با تمرکز ویژه روی طراحی دیتابیس حرفه‌ای، کوئری‌ها و نحوه کارکرد API.
-- بک‌اند: ASP.NET Core (.NET 8) Minimal APIs + Entity Framework Core (SQL Server).
-- فرانت‌اند: HTML/CSS/JS استاتیک (fetch API) با طراحی تمیز، واکنش‌گرا و کاربرپسند.
-- ادمین: صفحه مدیریت با لاگین، مشاهده جداول و انجام CRUD روی موجودیت‌های اصلی.
+# Ride-hailing system (Snapp-style clone): .NET + HTML/CSS/JS
 
-اجرا (محلی)
-1) پیش‌نیازها: .NET 8 SDK، SQL Server (localdb یا اینستنس معمولی)
-2) کانکشن‌استرینگ و JWT را در `src/RideShare.Api/appsettings.json` تنظیم کنید.
-3) اجرا:
+## Summary
+
+- A complete project with rider, driver and admin modules, focusing on careful database design, queries, and how the API works.
+- Back end: ASP.NET Core (.NET 8) Minimal APIs with Entity Framework Core (SQL Server).
+- Front end: static HTML/CSS/JS (fetch API) with a clean, responsive, user-friendly design.
+- Admin: a management page with login, table browsing, and CRUD on the main entities.
+
+## Running locally
+
+1. Prerequisites: .NET 8 SDK and SQL Server (LocalDB or a regular instance).
+2. Set the connection string and the JWT settings in `src/RideShare.Api/appsettings.json`.
+3. Run:
    - `dotnet restore`
    - `dotnet run --project src/RideShare.Api`
-4) نشانی: `http://localhost:5000` (یا پورتی که در خروجی نمایش داده می‌شود)
-- ادمین اولیه (Seed): ایمیل `admin@example.com` – رمز `Admin@123` (در اولین فرصت تغییر دهید)
+4. Open `http://localhost:5000` (or the port shown in the output).
 
-ساختار پروژه
-- `src/RideShare.Api/Program.cs`: پیکربندی سرویس‌ها، JWT، استاتیک‌فایل‌ها و مپ‌کردن اندپوینت‌ها
-- Domain (مدل دامنه):
+- Initial admin (seed): email `admin@example.com`, password `Admin@123`. Change it as soon as possible.
+
+## Project structure
+
+- `src/RideShare.Api/Program.cs`: service configuration, JWT, static files, and endpoint mapping
+- Domain model:
   - `src/RideShare.Api/Domain/Entities/*.cs`: `User`, `RiderProfile`, `DriverProfile`, `Vehicle`, `DriverLocation`, `Trip`, `TripWaypoint`, `Payment`, `Wallet`, `WalletTransaction`, `Rating`, `PromoCode`
   - `src/RideShare.Api/Domain/Enums/*.cs`: `UserRole`, `TripStatus`, `PaymentStatus`, `VehicleType`, `WalletTransactionType`, `DiscountType`
 - Infrastructure:
-  - `src/RideShare.Api/Infrastructure/Data/AppDbContext.cs`: تعریف DbSetها، کلیدها، روابط، ایندکس‌ها و precision فیلدها
-  - `src/RideShare.Api/Infrastructure/Data/DbInitializer.cs`: Seed اولیه (کاربر ادمین)
-- Application (سرویس‌ها):
-  - `AuthService`: هش/اعتبارسنجی پسورد (PBKDF2)، صدور JWT
-  - `PricingService`: محاسبه فاصله Haversine و قیمت (Base + PerKm + Surge)
-  - `MatchingService`: یافتن نزدیک‌ترین راننده آنلاین با توجه به موقعیت فعلی
-  - `PaymentService`: ثبت پرداخت و به‌روزرسانی وضعیت پرداخت سفر
-- API (اندپوینت‌ها):
-  - `src/RideShare.Api/API/AuthEndpoints.cs`: ثبت‌نام، ورود، دریافت پروفایل کاربر
-  - `src/RideShare.Api/API/RiderEndpoints.cs`: درخواست/لغو سفر، لیست سفرهای مسافر
-  - `src/RideShare.Api/API/DriverEndpoints.cs`: آنلاین/آفلاین، به‌روزرسانی موقعیت، پذیرش/شروع/اتمام سفر
-  - `src/RideShare.Api/API/AdminEndpoints.cs`: مشاهده جدول‌ها و CRUD عمومی با صفحه ادمین
-  - `src/RideShare.Api/API/CommonEndpoints.cs`: اندپوینت‌های مشترک (نمایش سفر)
-- Frontend:
-  - `src/RideShare.Api/wwwroot/index.html`: صفحه اصلی
-  - `src/RideShare.Api/wwwroot/rider.html`: پنل مسافر (نمونه UI)
-  - `src/RideShare.Api/wwwroot/driver.html`: پنل راننده
-  - `src/RideShare.Api/wwwroot/admin.html`: پنل ادمین (CRUD)
+  - `src/RideShare.Api/Infrastructure/Data/AppDbContext.cs`: DbSets, keys, relationships, indexes and field precision
+  - `src/RideShare.Api/Infrastructure/Data/DbInitializer.cs`: initial seed (admin user)
+- Application services:
+  - `AuthService`: password hashing/verification (PBKDF2) and JWT issuing
+  - `PricingService`: Haversine distance and price calculation (base + per km + surge)
+  - `MatchingService`: finds the nearest online driver to the current location
+  - `PaymentService`: records payments and updates a trip's payment status
+- API endpoints:
+  - `src/RideShare.Api/API/AuthEndpoints.cs`: sign-up, login, user profile
+  - `src/RideShare.Api/API/RiderEndpoints.cs`: request/cancel a trip, list the rider's trips
+  - `src/RideShare.Api/API/DriverEndpoints.cs`: online/offline, location updates, accept/start/complete a trip
+  - `src/RideShare.Api/API/AdminEndpoints.cs`: table browsing and generic CRUD for the admin page
+  - `src/RideShare.Api/API/CommonEndpoints.cs`: shared endpoints (trip details)
+- Front end:
+  - `src/RideShare.Api/wwwroot/index.html`: home page
+  - `src/RideShare.Api/wwwroot/rider.html`: rider panel (sample UI)
+  - `src/RideShare.Api/wwwroot/driver.html`: driver panel
+  - `src/RideShare.Api/wwwroot/admin.html`: admin panel (CRUD)
   - `src/RideShare.Api/wwwroot/css/styles.css`, `src/RideShare.Api/wwwroot/js/app.js`
-- اسناد:
+- Documentation:
   - `docs/ARCHITECTURE.md`, `docs/ERD.md`
-- اسکریپت SQL:
+- SQL scripts:
   - `database/sqlserver/01_schema.sql`, `02_indexes.sql`, `03_seed.sql`
 
-طراحی دیتابیس (حرفه‌ای و توسعه‌پذیر)
-- نرمال‌سازی: جداول در سطح 3NF طراحی شده‌اند. کلیدها و روابط واضح، بدون افزونگی داده.
-- Users: ایمیل و تلفن یونیک، Role (Admin/Rider/Driver)، Hash/Salt پسورد، تاریخ‌های ساخت/آخرین ورود.
-- RiderProfiles و DriverProfiles: رابطه ۱-به-۱ با User (PK=FK). درایور: `IsOnline`, `NationalId`, `LicenseNumber`, `CurrentVehicleId`.
-- Vehicles: هر راننده می‌تواند چند خودرو داشته باشد؛ `PlateNumber` یونیک؛ `VehicleType` برای دسته‌بندی سرویس‌ها.
-- DriverLocations: آخرین موقعیت راننده (lat/lng + UpdatedAt) با PK=DriverId برای به‌روزرسانی سریع.
-- Trips: وضعیت سفر (Requested/Assigned/Accepted/Started/Completed/Canceled)، مختصات مبدا/مقصد، قیمت تخمینی/نهایی، زمان‌بندی، `PromoCodeId`.
-- TripWaypoints: مسیر مرحله‌ای با اندکس یونیک `(TripId, Seq)`.
-- Payments: هر Trip یک Payment دارد؛ `decimal(18,2)` برای Amount؛ وضعیت پرداخت.
-- Wallets/WalletTransactions: کیف پول هر کاربر (Unique UserId) + تراکنش‌های اعتباری/برداشت.
-- Ratings: امتیازدهی دوطرفه مرتبط با Trip و کاربران (From/ToUserId).
-- PromoCodes: کد تخفیف (Amount/Percentage) با محدودیت استفاده و تاریخ انقضا.
+## Database design
 
-روابط و رفتار حذف/مراجع
-- روی جداول کلیدی FKهای منطقی با رفتارهای `Cascade`، `Restrict` و `SetNull` تعریف شده است.
-  - حذف User → حذف Rider/Driver/Wallet (Cascade)
-  - Trip به Rider/Driver: `Restrict` (حفظ تاریخچه)
-  - DriverProfile به CurrentVehicle: `SetNull` (در صورت حذف خودرو)
-- Precision و ایندکس‌ها به‌شکل هدفمند تنظیم شده‌اند:
-  - قیمت‌ها و مبالغ: `decimal(18,2)`
-  - ایندکس‌ها: `Users(Email)`, `Users(Phone)`, `Trips(RiderId, RequestedAt DESC)`, `Trips(DriverId, Status)`, `DriverLocations(UpdatedAt)`, `WalletTransactions(WalletId, CreatedAt)`
+- Normalization: tables are in third normal form (3NF), with clear keys and relationships and no redundant data.
+- `Users`: unique email and phone, role (Admin/Rider/Driver), password hash and salt, creation and last-login dates.
+- `RiderProfiles` and `DriverProfiles`: one-to-one with `User` (the primary key is also the foreign key). Drivers have `IsOnline`, `NationalId`, `LicenseNumber` and `CurrentVehicleId`.
+- `Vehicles`: a driver can have several vehicles; `PlateNumber` is unique; `VehicleType` categorizes the services.
+- `DriverLocations`: the driver's latest position (lat/lng + `UpdatedAt`), keyed by `DriverId` for fast updates.
+- `Trips`: trip status (Requested/Assigned/Accepted/Started/Completed/Canceled), origin and destination coordinates, estimated and final price, timestamps, and `PromoCodeId`.
+- `TripWaypoints`: multi-stop routes, with a unique index on `(TripId, Seq)`.
+- `Payments`: one payment per trip; `decimal(18,2)` for `Amount`; payment status.
+- `Wallets` / `WalletTransactions`: one wallet per user (unique `UserId`) plus credit/debit transactions.
+- `Ratings`: two-way ratings linked to a trip and to users (`FromUserId`/`ToUserId`).
+- `PromoCodes`: discount codes (amount or percentage) with usage limits and expiry dates.
 
-کوئری‌ها و الگوهای دسترسی (SQL و EF)
-- آخرین سفرهای مسافر (صفحه‌گذاری):
+### Relationships and delete behavior
+
+- The key tables have foreign keys with `Cascade`, `Restrict` and `SetNull` behavior:
+  - deleting a `User` deletes the rider/driver profile and the wallet (`Cascade`)
+  - `Trip` → rider/driver: `Restrict` (keeps the history)
+  - `DriverProfile` → current vehicle: `SetNull` (if the vehicle is deleted)
+- Precision and indexes are set deliberately:
+  - prices and amounts: `decimal(18,2)`
+  - indexes: `Users(Email)`, `Users(Phone)`, `Trips(RiderId, RequestedAt DESC)`, `Trips(DriverId, Status)`, `DriverLocations(UpdatedAt)`, `WalletTransactions(WalletId, CreatedAt)`
+
+## Queries and access patterns (SQL and EF)
+
+- A rider's latest trips (paged):
   - SQL: `SELECT TOP 50 * FROM Trips WHERE RiderId=@id ORDER BY RequestedAt DESC`
   - EF: `db.Trips.Where(t => t.RiderId == id).OrderByDescending(t => t.RequestedAt).Take(50)`
-- سفرهای تخصیص‌یافته راننده (برای صف):
+- A driver's assigned trips (for the queue):
   - SQL: `SELECT * FROM Trips WHERE DriverId=@id AND Status IN (2,3) ORDER BY RequestedAt`
   - EF: `db.Trips.Where(t => t.DriverId==id && (t.Status==Assigned || t.Status==Accepted)).OrderBy(t=>t.RequestedAt)`
-- نزدیک‌ترین راننده آنلاین (Haversine در اپلیکیشن):
-  - راهکار فعلی: گرفتن لیست راننده‌های آنلاین با موقعیت و انتخاب کم‌ترین فاصله در اپلیکیشن (Service: `MatchingService`).
-  - مقیاس‌پذیری: پیشنهاد استفاده از نوع `geography` در SQL Server و ایندکس spatial برای Near Query (در نسخه بعدی).
-- تراکنش‌های کیف پول با مرتب‌سازی زمانی:
+- Nearest online driver (Haversine in the application):
+  - current approach: load the online drivers with their positions and pick the closest one in the application (`MatchingService`).
+  - scaling: use SQL Server's `geography` type with a spatial index for nearest-point queries (planned for a later version).
+- Wallet transactions in time order:
   - SQL: `SELECT * FROM WalletTransactions WHERE WalletId=@id ORDER BY CreatedAt DESC OFFSET @off ROWS FETCH NEXT @ps ROWS ONLY`
-- گزارش‌گیری سفر/درآمد:
+- Trip and revenue reports:
   - SQL: `SELECT DriverId, COUNT(*) Trips, SUM(ISNULL(FinalPrice, EstimatedPrice)) Revenue FROM Trips WHERE CompletedAt BETWEEN @s AND @e GROUP BY DriverId`
 
-نحوه کارکرد API
-- احراز هویت: JWT Bearer با نقش‌ها (Admin/Rider/Driver). هدر: `Authorization: Bearer <token>`
-- طول عمر توکن: ۷ روز (قابل تنظیم در `AuthService`).
-- ثبت‌نام (`/api/auth/register`):
-  - Rider: بدنه `{ email, phone, password, role: 2 }`
-  - Driver: بدنه `{ email, phone, password, role: 3, nationalId, licenseNumber, vehiclePlate? ... }`
-- ورود (`/api/auth/login`): `{ email, password }` → پاسخ `{ token, role, userId }`
-- مسافر:
-  - GET `/api/rider/trips` (Rider): لیست آخرین سفرها
-  - POST `/api/rider/request-trip` (Rider): ایجاد سفر جدید و تلاش برای تخصیص راننده نزدیک
-  - POST `/api/rider/cancel-trip/{tripId}` (Rider): لغو قبل از شروع
-- راننده:
-  - POST `/api/driver/online` (Driver): تغییر وضعیت آنلاین/آفلاین
-  - POST `/api/driver/location` (Driver): به‌روزرسانی lat/lng
-  - GET `/api/driver/assigned-trips` (Driver): سفرهای منتظر پذیرش/پذیرفته‌شده
+## How the API works
+
+- Authentication: JWT bearer tokens with roles (Admin/Rider/Driver). Header: `Authorization: Bearer <token>`
+- Token lifetime: 7 days (configurable in `AuthService`).
+- Sign-up (`/api/auth/register`):
+  - Rider: body `{ email, phone, password, role: 2 }`
+  - Driver: body `{ email, phone, password, role: 3, nationalId, licenseNumber, vehiclePlate? ... }`
+- Login (`/api/auth/login`): `{ email, password }` → response `{ token, role, userId }`
+- Rider:
+  - GET `/api/rider/trips` (Rider): latest trips
+  - POST `/api/rider/request-trip` (Rider): create a trip and try to assign a nearby driver
+  - POST `/api/rider/cancel-trip/{tripId}` (Rider): cancel before the trip starts
+- Driver:
+  - POST `/api/driver/online` (Driver): switch between online and offline
+  - POST `/api/driver/location` (Driver): update lat/lng
+  - GET `/api/driver/assigned-trips` (Driver): trips waiting for acceptance or already accepted
   - POST `/api/driver/accept/{tripId}` → `/start/{tripId}` → `/complete/{tripId}`
-- مشترک:
-  - GET `/api/trips/{tripId}`: مشاهده جزئیات سفر برای صاحب سفر (راننده/مسافر)
-- ادمین:
-  - GET `/api/admin/tables`: نام جدول‌های قابل مدیریت
-  - GET `/api/admin/{entity}?page=&pageSize=`: واکشی آیتم‌ها
-  - POST `/api/admin/{entity}`: ایجاد آیتم جدید (بدنه JSON)
-  - PUT `/api/admin/{entity}/{id}`: ویرایش آیتم (کلید Guid)
-  - DELETE `/api/admin/{entity}/{id}`: حذف آیتم
+- Shared:
+  - GET `/api/trips/{tripId}`: trip details for the trip's driver or rider
+- Admin:
+  - GET `/api/admin/tables`: names of the manageable tables
+  - GET `/api/admin/{entity}?page=&pageSize=`: list items
+  - POST `/api/admin/{entity}`: create an item (JSON body)
+  - PUT `/api/admin/{entity}/{id}`: update an item (Guid key)
+  - DELETE `/api/admin/{entity}/{id}`: delete an item
 
-منطق‌های کلیدی
-- قیمت‌گذاری (`PricingService`): با Haversine فاصله تخمینی محاسبه و قیمت از `appsettings.json` خوانده می‌شود (`Pricing:BaseFare`, `PerKm`, `SurgeMultiplier`).
-- مچینگ (`MatchingService`): راننده‌های آنلاین با مختصات تعریف‌شده را بررسی و نزدیک‌ترین را تا شعاع پیش‌فرض (۵km) انتخاب می‌کند.
-- پرداخت (`PaymentService`): در اتمام سفر مبلغ نهایی به‌عنوان پرداخت ثبت می‌شود. ساختار کیف پول و تراکنش‌ها برای توسعه پرداخت‌های پیچیده‌تر آماده است.
+## Core logic
 
-امنیت و تولید
-- کلید JWT را در `src/RideShare.Api/appsettings.json` عوض کنید.
-- HTTPS، CORS محدود، Validation ورودی، Rate Limiting و لاگ ساختاریافته را فعال کنید.
-- نگهداری رمزها: PBKDF2 با 100k iteration (در `AuthService`).
-- تراکنش‌ها/هم‌زمانی: برای عملیات حساس (مثلا پرداخت و موجودی) از تراکنش‌های DB استفاده کنید.
+- Pricing (`PricingService`): estimates the distance with the Haversine formula and reads prices from `appsettings.json` (`Pricing:BaseFare`, `PerKm`, `SurgeMultiplier`).
+- Matching (`MatchingService`): checks the online drivers that have coordinates and picks the nearest one within the default radius (5 km).
+- Payment (`PaymentService`): when a trip is completed, the final price is recorded as a payment. The wallet and transaction tables are ready for more complex payment features.
 
-بهبودهای پیشنهادی (نسخه‌های بعد)
-- Spatial Index با نوع `geography` و Query نزدیک‌ترین نقاط در SQL Server (مقیاس بالا).
-- SignalR برای آپدیت‌های لحظه‌ای راننده/سفر.
-- موتور Dispatch جدا (Queue + Worker) برای بار بالا.
-- Migrationهای EF Core (فعلا `EnsureCreated` فعال است):
-  - افزودن: `dotnet add package Microsoft.EntityFrameworkCore.Design`
-  - ایجاد: `dotnet ef migrations add Init`
-  - اعمال: `dotnet ef database update`
+## Security and production
 
-نمونه فراخوانی فرانت (fetch)
-- ورود:
+- Change the JWT key in `src/RideShare.Api/appsettings.json`.
+- Enable HTTPS, restricted CORS, input validation, rate limiting and structured logging.
+- Password storage: PBKDF2 with 100k iterations (in `AuthService`).
+- Transactions and concurrency: use database transactions for sensitive operations such as payments and balances.
+
+## Planned improvements
+
+- A spatial index with the `geography` type and nearest-point queries in SQL Server (for scale).
+- SignalR for real-time driver and trip updates.
+- A separate dispatch engine (queue + worker) for high load.
+- EF Core migrations (currently `EnsureCreated` is used):
+  - add: `dotnet add package Microsoft.EntityFrameworkCore.Design`
+  - create: `dotnet ef migrations add Init`
+  - apply: `dotnet ef database update`
+
+## Front-end call examples (fetch)
+
+- Login:
   - `fetch('/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password})})`
-- درخواست سفر:
+- Request a trip:
   - `fetch('/api/rider/request-trip',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify({...})})`
 
-مجوزها
-- Rider فقط به مسیرهای `/api/rider/*` دسترسی دارد؛ Driver فقط `/api/driver/*`؛ Admin فقط `/api/admin/*`.
-- مسیرهای عمومی فقط Auth (`/api/auth/*`) و Health (`/api/health`) هستند.
+## Authorization
+
+- Riders can access only `/api/rider/*`, drivers only `/api/driver/*`, and admins only `/api/admin/*`.
+- The only public routes are authentication (`/api/auth/*`) and health (`/api/health`).
